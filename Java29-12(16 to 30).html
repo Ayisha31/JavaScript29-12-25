@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Tasks 16 to 30</title>
+</head>
+<body style="background-color: rgb(79, 221, 114);">
+
+<h2>JavaScript Tasks Output</h2>
+<div id="output"></div>
+
+<script>
+let out = document.getElementById("output");
+
+
+// Task 16 – Array Operations
+let arr16 = [10,20,30];
+arr16.push(40);
+arr16.pop();
+out.innerHTML += "<b>16. Array:</b> " + arr16 + "<br>";
+out.innerHTML += "Length: " + arr16.length + "<br>";
+out.innerHTML += "First Element: " + arr16[0] + "<br><br>";
+
+// Task 17 – Largest Number in Array
+let nums17 = [12,45,67,23,89];
+let largest = nums17[0];
+for(let i=1;i<nums17.length;i++){
+  if(nums17[i] > largest) largest = nums17[i];
+}
+out.innerHTML += "<b>17. Largest Number:</b> " + largest + "<br><br>";
+
+// Task 18 – Sum & Average
+let nums18 = nums17;
+let total18 = 0;
+for(let i=0;i<nums18.length;i++){
+  total18 += nums18[i];
+}
+let avg18 = total18 / nums18.length;
+out.innerHTML += "<b>18. Sum:</b> " + total18 + " | Average: " + avg18 + "<br><br>";
+
+// Task 19 – Only Even Numbers
+let evenArr = [];
+for(let i=0;i<nums17.length;i++){
+  if(nums17[i] % 2 === 0) evenArr.push(nums17[i]);
+}
+
+out.innerHTML += "<b>19. Even Numbers:</b> " + evenArr + "<br><br>";
+
+// Task 20 – Check Value Exists
+let search = 23;
+let found = false;
+for(let i=0;i<nums17.length;i++){
+  if(nums17[i] === search){
+
+    found = true;
+    break;
+  }
+}
+out.innerHTML += "<b>20. Value Exists:</b> " + found  + "<br><br>";
+
+
+// 21. Palindrome Check
+function isPalindrome(str){
+  let rev="";
+  for(let i=str.length-1;i>=0;i--) rev+=str[i];
+  return str === rev;
+}
+out.innerHTML+="<b>21. Palindrome:</b> "+isPalindrome("madam")+"<br><br>";
+
+// 22. Factorial Recursive & Iterative
+function factRec(n){
+  if(n<=1) return 1;
+  return n*factRec(n-1);
+}
+function factItr(n){
+  let f=1;
+  for(let i=1;i<=n;i++) f*=i;
+  return f;
+}
+out.innerHTML+="<b>22. Factorial:</b> "+factRec(5)+" , "+factItr(5)+"<br><br>";
+
+// 23. Prime Check
+function isPrime(n){
+  if(n<=1) return false;
+  for(let i=2;i<n;i++) if(n%i===0) return false;
+  return true;
+}
+out.innerHTML+="<b>23. Prime:</b> "+isPrime(7)+"<br><br>";
+
+// 24. Fibonacci
+function fib(n){
+  let f=[0,1];
+  for(let i=2;i<n;i++) f[i]=f[i-1]+f[i-2];
+  return f;
+}
+out.innerHTML+="<b>24. Fibonacci:</b> "+fib(7)+"<br><br>";
+
+// 25. Password Validation
+function validatePass(p){
+  return p.length>=8 && /[A-Z]/.test(p) && /[a-z]/.test(p) && /[0-9]/.test(p);
+}
+out.innerHTML+="<b>25. Password Valid:</b> "+validatePass("Abc12345")+"<br><br>";
+
+// 26. Remove Duplicates
+let arr26 = [1,2,2,3,4,4];
+let unique = [...new Set(arr26)];
+
+out.innerHTML+="<b>26. Unique:</b> "+unique+"<br><br>";
+
+// 27. Sort Without sort()
+let nums=[5,1,4,2];
+for(let i=0;i<nums.length;i++){
+  for(let j=i+1;j<nums.length;j++){
+    if(nums[i]>nums[j]){
+      let t=nums[i]; nums[i]=nums[j]; nums[j]=t;
+    }
+  }
+}
+out.innerHTML+="<b>27. Sorted:</b> "+nums+"<br><br>";
+
+// 28. Two Sum
+let two=[2,7,11,15];
+let target=9;
+let pair="";
+for(let i=0;i<two.length;i++){
+  for(let j=i+1;j<two.length;j++){
+    if(two[i]+two[j]===target) pair=two[i]+"+"+two[j];
+  }
+}
+out.innerHTML+="<b>28. Two Sum:</b> "+pair+"<br><br>";
+
+// 29. 2D Array
+let mat=[[1,2],[3,4]];
+mat[0][1]=9;
+out.innerHTML+="<b>29. 2D Array:</b> "+mat[0][1]+"<br><br>";
+
+// 30. Chunk Array
+function chunk(arr,size){
+  let res=[];
+  for(let i=0;i<arr.length;i+=size)
+    res.push(arr.slice(i,i+size));
+  return res;
+}
+out.innerHTML+="<b>30. Chunks:</b> "+JSON.stringify(chunk([1,2,3,4,5],2));
+
+
+
+</script>
+
+</body>
+</html>

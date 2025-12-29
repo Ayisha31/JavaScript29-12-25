@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Tasks 1 to 15</title>
+</head>
+<body style="background-color: palevioletred;">
+
+<h2>JavaScript Tasks Output</h2>
+<div id="output"></div>
+
+<script>
+let out = document.getElementById("output");
+
+// Task 1 – var, let, const
+var firstName = "Syed";
+let lastName = "Ansari";
+const fullName = firstName + " " + lastName;
+out.innerHTML += "<b>1. Greeting:</b> Hello " + fullName + "<br><br>";
+
+// Task 2 – typeof
+let num = 10;
+let str2 = "Hello";
+let bool = true;
+out.innerHTML += "<b>2. Data Types:</b><br>";
+out.innerHTML += typeof num + "<br>";
+out.innerHTML += typeof str2 + "<br>";
+out.innerHTML += typeof bool + "<br><br>";
+
+// Task 3 – Arithmetic Operations
+let a = 10, b = 5;
+out.innerHTML += "<b>3. Arithmetic Operations:</b><br>";
+out.innerHTML += "Addition: " + (a+b) + "<br>";
+out.innerHTML += "Subtraction: " + (a-b) + "<br>";
+out.innerHTML += "Multiplication: " + (a*b) + "<br>";
+out.innerHTML += "Division: " + (a/b) + "<br><br>";
+
+// Task 4 – String operations
+let text = "JavaScript Language";
+out.innerHTML += "<b>4. String Operations:</b><br>";
+out.innerHTML += "Concatenation: " + text + " is powerful<br>";
+out.innerHTML += "Length: " + text.length + "<br>";
+out.innerHTML += "Extract: " + text.slice(0,10) + "<br><br>";
+
+// Task 5 – Template Literals
+let city = "Chennai";
+out.innerHTML += `<b>5. Template Literal:</b> My name is ${fullName} and I live in ${city}<br><br>`;
+
+// Task 6 – Even or Odd
+let number = 7;
+out.innerHTML += "<b>6. Even or Odd:</b> ";
+out.innerHTML += (number % 2 === 0) ? "Even<br><br>" : "Odd<br><br>";
+
+// Task 7 – Grade System
+let score = 85;
+out.innerHTML += "<b>7. Grade:</b> ";
+if(score >= 90) out.innerHTML += "A<br><br>";
+else if(score >= 75) out.innerHTML += "B<br><br>";
+else if(score >= 60) out.innerHTML += "C<br><br>";
+else out.innerHTML += "Fail<br><br>";
+
+// Task 8 – Switch Day Name
+let day = 3;
+out.innerHTML += "<b>8. Day Name:</b> ";
+switch(day){
+  case 1: out.innerHTML += "Monday"; break;
+  case 2: out.innerHTML += "Tuesday"; break;
+  case 3: out.innerHTML += "Wednesday"; break;
+  case 4: out.innerHTML += "Thursday"; break;
+  case 5: out.innerHTML += "Friday"; break;
+  case 6: out.innerHTML += "Saturday"; break;
+  case 7: out.innerHTML += "Sunday"; break;
+  default: out.innerHTML += "Invalid Day";
+}
+out.innerHTML += "<br><br>";
+
+// Task 9 – Leap Year
+let year = 2024;
+out.innerHTML += "<b>9. Leap Year:</b> ";
+if(year % 4 === 0) out.innerHTML += year + " is Leap Year<br><br>";
+else out.innerHTML += year + " is Not Leap Year<br><br>";
+
+// Task 10 – Age Category
+let age = 22;
+out.innerHTML += "<b>10. Age Category:</b> ";
+if(age < 13) out.innerHTML += "Child";
+else if(age <= 19) out.innerHTML += "Teenager";
+else if(age <= 59) out.innerHTML += "Adult";
+else out.innerHTML += "Senior<br><br>"  + "<br><br>";
+
+
+// Task 11 – Multiplication Table
+let tableNum = 5;
+out.innerHTML += "<b>11. Multiplication Table of " + tableNum + "</b><br>";
+for(let i=1;i<=10;i++){
+  out.innerHTML += tableNum + " x " + i + " = " + (tableNum*i) + "<br>";
+}
+out.innerHTML += "<br>";
+
+// Task 12 – Number Pyramid
+out.innerHTML += "<b>12. Number Pyramid</b><br>";
+for(let i=1;i<=5;i++){
+  for(let j=1;j<=i;j++){
+    out.innerHTML += j + " ";
+  }
+  out.innerHTML += "<br>";
+}
+out.innerHTML += "<br>";
+
+// Task 13 – Sum from 1 to N
+let N = 10;
+let sum13 = 0;
+for(let i=1;i<=N;i++){
+  sum13 += i;
+}
+out.innerHTML += "<b>13. Sum 1 to " + N + " = " + sum13 + "</b><br><br>";
+
+// Task 14 – FizzBuzz
+out.innerHTML += "<b>14. FizzBuzz (1 to 30)</b><br>";
+for(let i=1;i<=30;i++){
+  if(i%3===0 && i%5===0) out.innerHTML += "FizzBuzz ";
+  else if(i%3===0) out.innerHTML += "Fizz ";
+  else if(i%5===0) out.innerHTML += "Buzz ";
+  else out.innerHTML += i + " ";
+}
+out.innerHTML += "<br><br>";
+
+// Task 15 – Reverse String without built-in
+let str = "JavaScript";
+let rev = "";
+for(let i=str.length-1;i>=0;i--){
+  rev += str[i];
+}
+out.innerHTML += "<b>15. Reversed String:</b> " + rev + "<br><br>";
+
+
+</script>
+
+</body>
+</html>

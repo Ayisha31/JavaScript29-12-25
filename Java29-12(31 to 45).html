@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Tasks 31 to 45</title>
+  <style>
+.dark{
+    background:#222;
+    color:white;
+}
+.error{
+    color:red;
+}
+.success{
+    color:green;
+}
+img{
+    width:120px;
+    }
+</style>
+
+</head>
+<body style="background-color: deepskyblue;">
+
+<h2>JavaScript Tasks Output</h2>
+<div id="output"></div>
+
+<h3>36. Interactive List</h3>
+<input id="item">
+<button onclick="addItem()">Add</button>
+<ul id="list"></ul>
+
+<h3>37. Dark / Light Mode</h3>
+<button onclick="toggleMode()">Toggle Mode</button>
+
+<h3>38. Form Validation</h3>
+<input id="email" onkeyup="validateEmail()">
+<span id="msg"></span>
+
+<h3>39. Counter</h3>
+<button onclick="dec()">-</button>
+<span id="count">0</span>
+<button onclick="inc()">+</button>
+
+<h3>40. Image Gallery</h3>
+<button onclick="prev()">Prev</button>
+<img id="img" src="https://picsum.photos/200?1">
+<button onclick="next()">Next</button>
+
+
+<script>
+let out = document.getElementById("output");
+
+
+
+
+// Task 31 – Person Object
+let person={
+  name:"Syed",
+  age:22,
+  greet:function(){return "Hello "+this.name}
+};
+person.age=23;
+delete person.age;
+out.innerHTML+="<b>31. Person:</b><br>";
+for(let key in person) out.innerHTML+=key+" : "+person[key]+"<br>";
+out.innerHTML+="<br>";
+
+// Task 32 – Products Total Value
+let products=[{price:100},{price:200},{price:150}];
+let total=0;
+products.forEach(p=>total+=p.price);
+out.innerHTML+="<b>32. Total Product Value:</b> "+total+"<br><br>";
+
+// Task 33 – Grades Object
+let student={grades:[70,85,90,60]};
+let sum=0;
+student.grades.forEach(g=>sum+=g);
+let avg=sum/student.grades.length;
+out.innerHTML+="<b>33. Avg:</b> "+avg+" Highest:"+Math.max(...student.grades)+" Lowest:"+Math.min(...student.grades)+"<br><br>";
+
+// Task 34 – Deep Copy
+function deepCopy(obj){
+  return JSON.parse(JSON.stringify(obj));
+}
+let original={a:1,b:{c:2}};
+let copy=deepCopy(original);
+out.innerHTML+="<b>34. Deep Copy:</b> "+copy.b.c+"<br><br>";
+
+// Task 35 – Combine Objects
+let o1={a:1};
+let o2={b:2};
+let o3={c:3};
+let combined={...o1,...o2,...o3};
+out.innerHTML+="<b>35. Combined Object:</b> "+JSON.stringify(combined)+"<br><br>";
+
+// Task 36 – Interactive List
+function addItem(){
+  let li=document.createElement("li");
+  li.innerHTML=item.value+" <button onclick='this.parentNode.remove()'>X</button>";
+  list.appendChild(li);
+  item.value="";
+}
+
+// Task 37 – Dark/Light Mode
+function toggleMode(){
+  document.body.classList.toggle("dark");
+}
+
+// Task 38 – Form Validation
+function validateEmail(){
+  msg.textContent = email.value.includes("@") ? "Valid Email" : "Invalid Email";
+  msg.className = email.value.includes("@") ? "success" : "error";
+}
+
+// Task 39 – Counter
+let c=0;
+function inc(){count.textContent=++c}
+function dec(){count.textContent=--c}
+
+// Task 40 – Gallery
+let i=1;
+function next(){img.src="https://picsum.photos/200?"+(++i)}
+function prev(){img.src="https://picsum.photos/200?"+(--i)}
+
+
+
+// 41. Spread & Rest Operator
+let arr1=[1,2], arr2=[3,4];
+let merged=[...arr1,...arr2];
+function add(...nums){
+  return nums.reduce((a,b)=>a+b);
+}
+out.innerHTML+="<b>41. Spread & Rest:</b> "+merged+" | Sum:"+add(1,2,3)+"<br><br>";
+
+// 42. Destructuring
+let person2={name:"Syed",age:22};
+let {name,age}=person2;
+let [a,b]=merged;
+out.innerHTML+="<b>42. Destructuring:</b> "+name+" "+age+" | "+a+","+b+"<br><br>";
+
+// 43. Map & Set
+let set=new Set([1,2,2,3]);
+let map=new Map();
+map.set("a",10);
+map.set("b",20);
+out.innerHTML+="<b>43. Set Size:</b> "+set.size+" | Map b="+map.get("b")+"<br><br>";
+
+// 44. Promise
+let p=new Promise((res,rej)=>{
+  let success=true;
+  success?res("Success") : rej("Fail");
+});
+p.then(r=>out.innerHTML+="<b>44. Promise:</b> "+r+"<br><br>");
+
+// 45. Fetch API with async/await
+async function getUser(){
+  let res=await fetch("https://jsonplaceholder.typicode.com/users/1");
+  let data=await res.json();
+  out.innerHTML+="<b>45. API Data:</b> "+data.name;
+}
+getUser();
+
+
+
+</script>
+
+</body>
+</html>
